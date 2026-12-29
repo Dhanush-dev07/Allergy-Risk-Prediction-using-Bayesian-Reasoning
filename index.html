@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Allergy Risk Prediction | Bayesian Reasoning</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><span>✳</span></div>
+    <div><h1>Allergy Insight</h1><p>Bayesian reasoning demo</p></div>
+    <span class="privacy-pill"><i></i> Demo mode</span>
+  </nav>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">PROBABILITY-BASED EXPLORATION</span>
+        <h2>Understand patterns.<br><em>Make informed choices.</em></h2>
+        <p>Explore how Bayesian reasoning combines prior assumptions with reported symptoms to update possible allergy patterns.</p>
+        <div class="hero-note"><span>ⓘ</span> Educational project — not a medical diagnosis.</div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="orb orb1"></div><div class="orb orb2"></div>
+        <div class="molecule m1">✳</div><div class="molecule m2">✦</div><div class="molecule m3">•</div>
+        <div class="brain-card"><div class="brain-icon">⌘</div><div class="brain-lines"><i></i><i></i><i></i></div><span>Bayes' theorem</span></div>
+      </div>
+    </section>
+    <div class="main-grid">
+      <section class="card input-card">
+        <div class="section-head"><div><span class="eyebrow green">STEP 01</span><h3>About the person</h3></div><span class="step-num">01</span></div>
+        <label class="label" for="ageGroup">Age group</label>
+        <select id="ageGroup">
+          <option value="">Select age group</option><option value="child">Child (under 13)</option><option value="teen">Teen (13–17)</option><option value="adult">Adult (18–59)</option><option value="senior">Senior (60+)</option>
+        </select>
+        <div class="section-head symptom-head"><div><span class="eyebrow green">STEP 02</span><h3>Reported symptoms</h3></div><span class="multi-tag">Select all that apply</span></div>
+        <p class="subtext">Choose symptoms to see how the example Bayesian model updates its probabilities.</p>
+        <div class="symptom-list">
+          <label class="symptom"><input type="checkbox" value="sneezing"><span class="sym-icon">≈</span><span><b>Sneezing or runny nose</b><small>Repeated sneezing, nasal irritation</small></span><span class="custom-check"></span></label>
+          <label class="symptom"><input type="checkbox" value="itchy_eyes"><span class="sym-icon">◉</span><span><b>Itchy or watery eyes</b><small>Eye irritation or watering</small></span><span class="custom-check"></span></label>
+          <label class="symptom"><input type="checkbox" value="skin_rash"><span class="sym-icon">◇</span><span><b>Skin rash or itching</b><small>Skin redness, hives or itching</small></span><span class="custom-check"></span></label>
+          <label class="symptom"><input type="checkbox" value="breathing"><span class="sym-icon">⌁</span><span><b>Breathing discomfort</b><small>Wheezing or shortness of breath</small></span><span class="custom-check"></span></label>
+          <label class="symptom"><input type="checkbox" value="stomach"><span class="sym-icon">○</span><span><b>Stomach symptoms</b><small>Nausea, cramps or vomiting</small></span><span class="custom-check"></span></label>
+        </div>
+        <button class="btn btn-primary" id="predictBtn">Explore probability <span>→</span></button>
+        <p class="fineprint">You can select no symptoms to see the model's prior assumptions.</p>
+      </section>
+      <aside class="right-col">
+        <section class="card result-card" id="resultCard">
+          <div class="result-top"><span class="eyebrow green">BAYESIAN UPDATE</span><span class="live-dot">● Example model</span></div>
+          <div class="empty-result" id="emptyResult"><div class="empty-icon">⌁</div><h3>Your results will appear here</h3><p>Choose an age group and symptoms, then explore the model output.</p></div>
+          <div id="resultContent" hidden>
+            <p class="top-match-label">Highest model pattern</p><h3 id="topLabel">—</h3>
+            <div class="probability-line"><strong id="topProbability">—</strong><span>normalized model probability</span></div>
+            <div id="bars" class="bars"></div>
+            <p class="model-caption">These values are generated from illustrative prior and likelihood values in the source code. They are not real-world medical risk estimates.</p>
+          </div>
+        </section>
+        <section class="card formula-card">
+          <div class="formula-icon">ƒ</div><div><h4>How Bayesian reasoning works</h4><p><b>Posterior ∝ Likelihood × Prior</b></p><p class="formula-copy">The model starts with prior assumptions and updates them using symptom likelihoods, then normalizes the scores so they sum to 100%.</p></div>
+        </section>
+        <section class="urgent-note"><span>!</span><p><b>Seek urgent medical help</b> for severe breathing difficulty, throat or tongue swelling, fainting, or a suspected severe allergic reaction.</p></section>
+      </aside>
+    </div>
+    <section class="card history-card">
+      <div class="section-head"><div><span class="eyebrow green">SAVED LOCALLY</span><h3>Recent demo checks</h3></div><button class="btn btn-outline" id="clearBtn">Clear history</button></div>
+      <div class="table-wrap"><table><thead><tr><th>AGE GROUP</th><th>SYMPTOMS SELECTED</th><th>TOP MODEL PATTERN</th><th>MODEL PROBABILITY</th><th>TIME</th></tr></thead><tbody id="historyBody"><tr><td colspan="5" class="empty-cell">No checks yet.</td></tr></tbody></table></div>
+    </section>
+    <p class="disclaimer"><b>Medical safety:</b> This app is an educational demonstration of Bayesian reasoning, not a validated screening or diagnostic tool. Symptoms overlap across many conditions; do not use its output to diagnose, treat, or rule out an allergy. Consult a qualified healthcare professional. If symptoms are severe or rapidly worsening, seek emergency care.</p>
+  </main>
+  <footer><span class="footer-logo">✳</span> Allergy Insight <span>•</span> Bayesian Reasoning Demo</footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
